@@ -1,0 +1,51 @@
+# ═══════════════════════════════════════════
+#   STANDALIZE KNOWLEDGE PLATFORM - SAMPLE CONFIG
+#       Edit this file for your deployment
+# ═══════════════════════════════════════════
+
+[project]
+name = public_knowledge_base
+domain = general
+language = en
+description = Public-ready knowledge ingestion workflow for dataset creation
+
+[gemini]
+# Model options: gemini-2.5-flash, gemini-2.5-pro, gemini-1.5-flash, gemini-1.5-pro
+model = gemini-2.5-flash
+temperature = 0.3
+max_output_tokens = 8192
+
+[budget]
+# Daily limits to control costs
+daily_token_limit = 1000000
+daily_cost_limit_usd = 15.0
+# Alert when usage reaches this percentage (0.0 - 1.0)
+alert_threshold = 0.8
+
+[processing]
+# Enable/disable individual processing stages
+enable_clean = true
+enable_ocr = true
+enable_summarize = true
+enable_rewrite = true
+# RAG chunk settings
+chunk_size = 512
+chunk_overlap = 50
+# Number of Q&A pairs to generate per document
+qa_pairs_per_doc = 5
+
+[input]
+# Accepted file extensions (comma-separated)
+file_types = pdf, docx, txt, png, jpg, jpeg
+# Maximum file size in MB
+max_file_size_mb = 50
+# Scan subdirectories
+recursive_scan = false
+
+[output]
+# Output format: jsonl or parquet
+format = jsonl
+# Include metadata in output
+include_metadata = true
+# Include original text (increases file size)
+include_original = false

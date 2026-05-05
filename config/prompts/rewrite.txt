@@ -1,0 +1,53 @@
+You are an AI training data specialist. Transform the following document content into high-quality training data suitable for RAG (Retrieval-Augmented Generation) and fine-tuning.
+
+**Domain context:** {domain}
+**Language:** {language}
+**Chunk size target:** {chunk_size} tokens per chunk
+**Number of Q&A pairs:** {qa_count}
+
+**Source document summary:**
+{summary}
+
+**Instructions:**
+
+1. **CHUNKS (for RAG):**
+   - Split the text into semantically coherent chunks
+   - Each chunk should be ~{chunk_size} tokens
+   - Each chunk should be self-contained and meaningful
+   - Add context prefix if needed for standalone understanding
+   - Overlap between chunks for continuity
+
+2. **Q&A PAIRS (for Fine-tuning):**
+   - Generate {qa_count} diverse question-answer pairs
+   - Questions should cover different aspects of the content
+   - Mix question types: factual, analytical, comparative, application
+   - Answers should be detailed and accurate based on the source
+   - Questions should be natural and realistic
+
+3. **REWRITTEN TEXT:**
+   - Rewrite the content in clear, well-structured prose
+   - Optimize for AI consumption while maintaining accuracy
+   - Use consistent terminology
+   - Ensure factual accuracy - do NOT hallucinate
+
+**Output MUST be valid JSON with this exact structure:**
+```json
+{{
+  "rewritten_text": "Full rewritten version of the document...",
+  "chunks": [
+    {{
+      "chunk_id": "chunk_001",
+      "content": "Chunk text content...",
+      "token_estimate": 256,
+      "topic": "Brief topic label"
+    }}
+  ],
+  "qa_pairs": [
+    {{
+      "question": "A natural question about the content?",
+      "answer": "A detailed, accurate answer...",
+      "difficulty": "easy|medium|hard",
+      "type": "factual|analytical|comparative|application"
+    }}
+  ]
+}}
